@@ -1,0 +1,30 @@
+group,subgroup,item,value
+Life Sciences,Biology,Molecular Biology,182
+Life Sciences,Biology,Ecology,96
+Life Sciences,Biology,Neuroscience,141
+Life Sciences,Medicine,Clinical Trials,210
+Life Sciences,Medicine,Immunology,124
+Life Sciences,Medicine,Epidemiology,87
+Life Sciences,Agriculture,Crop Science,64
+Life Sciences,Agriculture,Soil Science,38
+Physical Sciences,Physics,Particle Physics,155
+Physical Sciences,Physics,Condensed Matter,118
+Physical Sciences,Physics,Astrophysics,132
+Physical Sciences,Chemistry,Organic Chemistry,98
+Physical Sciences,Chemistry,Materials Chemistry,113
+Physical Sciences,Earth Science,Geophysics,71
+Physical Sciences,Earth Science,Oceanography,59
+Physical Sciences,Earth Science,Climate Science,104
+Engineering,Mechanical,Robotics,109
+Engineering,Mechanical,Fluid Dynamics,67
+Engineering,Electrical,Semiconductors,176
+Engineering,Electrical,Photonics,83
+Engineering,Civil,Structural,52
+Engineering,Civil,Transportation,44
+Engineering,Computing,Machine Learning,228
+Engineering,Computing,Systems,91
+Social Sciences,Economics,Macroeconomics,76
+Social Sciences,Economics,Behavioral,58
+Social Sciences,Psychology,Cognitive,69
+Social Sciences,Psychology,Developmental,47
+Social Sciences,Sociology,Demography,33

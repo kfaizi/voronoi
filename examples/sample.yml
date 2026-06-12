@@ -1,0 +1,28 @@
+# Reusable figure recipe for examples/sample.csv.
+# Render with: voronoi-treemap render examples/sample.yml
+
+data: sample.csv
+
+hierarchy:
+  levels: [group, subgroup, item]
+  weight: value
+
+figure:
+  title: Research Funding by Field
+  subtitle: Cell area is proportional to funding
+  width: 1000
+  height: 1000
+  seed: 42
+  shape: circle
+  background: white
+
+colors:
+  strategy: grouped
+
+labels:
+  mode: auto
+  min_area: 0.008
+
+output:
+  svg: ../figs/sample.svg
+  json: ../figs/sample.tree.json

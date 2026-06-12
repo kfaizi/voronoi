@@ -1,0 +1,43 @@
+{
+  "name": "voronoi-treemap",
+  "version": "0.1.0",
+  "description": "Hierarchical Voronoi treemaps from weighted tabular data",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kfaizi/voronoi.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/kfaizi/voronoi/issues"
+  },
+  "homepage": "https://github.com/kfaizi/voronoi#readme",
+  "bin": {
+    "voronoi-treemap": "bin/voronoi-treemap.js"
+  },
+  "dependencies": {
+    "commander": "^15.0.0",
+    "d3-color": "^3.1.0",
+    "d3-dsv": "^3.0.1",
+    "d3-hierarchy": "^3.1.2",
+    "d3-polygon": "^3.0.1",
+    "d3-voronoi-treemap": "^1.1.2",
+    "yaml": "^2.9.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "exports": [
+    "./src/index.js"
+  ]
+}
