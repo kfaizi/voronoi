@@ -4,6 +4,7 @@ import { resolveConfig, ConfigError } from "./config.js";
 import { DataError } from "./data.js";
 import { treeDepth, leaves } from "./tree.js";
 import { generate, writeOutputs } from "./index.js";
+import { startPreview, openBrowser } from "./preview.js";
 
 export function makeProgram() {
   const program = new Command("voronoi-treemap")
@@ -20,7 +21,6 @@ export function makeProgram() {
       .option("--width <px>", "figure width")
       .option("--height <px>", "figure height")
       .option("--seed <value>", "layout seed")
-      .option("--shape <shape>", "clip shape: rectangle or circle")
       .option("--label-mode <mode>", "none | groups | leaves | auto")
       .option("--title <text>")
       .option("--subtitle <text>");
@@ -33,6 +33,12 @@ export function makeProgram() {
   withDataFlags(program.command("validate"))
     .description("validate data and config without rendering")
     .action(run(validateAction));
+
+  withDataFlags(program.command("preview"))
+    .description("preview seeds live in the browser")
+    .option("--port <n>", "port to listen on", "8765")
+    .option("--no-open", "do not open a browser window")
+    .action(run(previewAction));
 
   withDataFlags(program.command("build-json"))
     .description("write the normalized tree JSON")
@@ -62,6 +68,16 @@ function validateAction(input, flags) {
   console.error(
     `ok: ${n} leaves, depth ${treeDepth(result.tree)}, total weight ${result.tree.weight}`
   );
+}
+
+function previewAction(input, flags) {
+  const { port, open, ...rest } = flags;
+  resolveConfig(input, rest); // fail fast on config errors before serving
+  startPreview(input, rest).listen(Number(port), () => {
+    const url = `http://localhost:${port}`;
+    console.error(`previewing ${input} at ${url} (ctrl-c to stop)`);
+    if (open) openBrowser(url);
+  });
 }
 
 function buildJsonAction(input, flags) {

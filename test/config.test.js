@@ -52,10 +52,6 @@ test("CLI flags override config file values", () => {
 test("resolveConfig rejects missing hierarchy and bad enums", () => {
   assert.throws(() => resolveConfig("data.csv", { weight: "v" }), ConfigError);
   assert.throws(
-    () => resolveConfig("data.csv", { levels: ["a"], weight: "v", shape: "hexagon" }),
-    /shape/
-  );
-  assert.throws(
     () => resolveConfig("data.csv", { levels: ["a"], weight: "v", labelMode: "huge" }),
     /labels.mode/
   );

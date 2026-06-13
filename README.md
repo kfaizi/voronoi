@@ -48,7 +48,6 @@ figure:
   width: 1000
   height: 1000
   seed: 42                    # any string or number; fixes the layout
-  shape: circle               # rectangle | circle
   background: white
 
 colors:
@@ -71,6 +70,29 @@ voronoi-treemap render examples/sample.yml
 
 Paths inside a config file are resolved relative to the file. CLI flags
 override config values (`--seed 7` to try another layout, etc.).
+
+## Picking a seed: live preview
+
+Different seeds give different (equally valid) tessellations. To browse them
+before committing to one:
+
+```bash
+voronoi-treemap preview figure.yml        # serves http://localhost:8765
+```
+
+A browser window opens automatically — as a chromeless app-style popup when a
+Chromium-family browser is installed, otherwise as a regular tab in your
+default browser. Use `--no-open` to suppress it, `--port` to change the port.
+
+In the browser: step seeds with ←/→ (or type one), open the **grid view** for
+a contact sheet of candidates, and click **Use this seed** to write
+`figure.seed` back into the config file (comments and formatting preserved).
+The page re-renders whenever the config or data file changes on disk, so you
+can tune the recipe in your editor with the figure open alongside.
+
+The preview serves the exact SVG that `render` writes — same pipeline, byte
+for byte. With a bare CSV (no config file), confirming a seed shows the
+`--seed` flag to use instead.
 
 ## Other commands
 

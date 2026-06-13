@@ -13,7 +13,6 @@ figure:
   width: 1000
   height: 1000
   seed: 42
-  shape: circle
   background: white
 
 colors:

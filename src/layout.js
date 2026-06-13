@@ -11,26 +11,14 @@ export function layout(tree, figure, options = {}) {
     .sum((d) => (d.children ? 0 : d.weight))
     .sort((a, b) => b.value - a.value);
 
+  const { width, height } = figure;
   voronoiTreemap()
-    .clip(clipPolygon(figure))
+    .clip([[0, 0], [width, 0], [width, height], [0, height]])
     .prng(seededPrng(figure.seed))
     .convergenceRatio(options.convergence ?? 0.01)
     .maxIterationCount(options.max_iterations ?? 200)(root);
 
   return root;
-}
-
-function clipPolygon({ width, height, shape }) {
-  if (shape === "circle") {
-    const r = Math.min(width, height) / 2;
-    const [cx, cy] = [width / 2, height / 2];
-    const n = 96;
-    return Array.from({ length: n }, (_, i) => {
-      const a = (2 * Math.PI * i) / n;
-      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-    });
-  }
-  return [[0, 0], [width, 0], [width, height], [0, height]];
 }
 
 /** Deterministic PRNG (mulberry32) keyed by a string or numeric seed. */

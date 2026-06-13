@@ -10,7 +10,6 @@ export const DEFAULTS = {
     height: 1000,
     seed: 42,
     background: "white",
-    shape: "rectangle", // or "circle"
     title: null,
     subtitle: null,
     font_family: "Helvetica, Arial, sans-serif",
@@ -87,7 +86,6 @@ function applyFlags(config, flags) {
   if (flags.seed != null) f.seed = flags.seed;
   if (flags.title) f.title = flags.title;
   if (flags.subtitle) f.subtitle = flags.subtitle;
-  if (flags.shape) f.shape = flags.shape;
 
   if (flags.labelMode) (config.labels ??= {}).mode = flags.labelMode;
   if (flags.output) (config.output ??= {}).svg = flags.output;
@@ -112,9 +110,6 @@ function validate(config) {
   const f = config.figure;
   if (!(f.width > 0) || !(f.height > 0)) {
     throw new ConfigError(`figure size must be positive (got ${f.width}x${f.height})`);
-  }
-  if (!["rectangle", "circle"].includes(f.shape)) {
-    throw new ConfigError(`figure.shape must be 'rectangle' or 'circle', got '${f.shape}'`);
   }
   const mode = config.labels.mode;
   if (!["none", "groups", "leaves", "auto"].includes(mode)) {

@@ -39,16 +39,12 @@ test("same seed gives identical output, different seed differs", () => {
   assert.notEqual(a, c);
 });
 
-test("circle shape clips the layout to a disc", () => {
-  const config = resolveConfig(SAMPLE, { ...FLAGS, shape: "circle" });
-  const { svg } = generate(config);
-  assert.match(svg, /^<svg xmlns/);
-  // No cell vertex may fall outside the circumscribed circle (with slack).
-  const r = 300;
+test("cells stay inside the square clip region", () => {
+  const { svg } = generate(resolveConfig(SAMPLE, FLAGS));
   for (const [, d] of svg.matchAll(/<path d="(M[^"]*)" fill="/g)) {
     for (const [, x, y] of d.matchAll(/([\d.]+),([\d.]+)/g)) {
-      const dist = Math.hypot(Number(x) - r, Number(y) - r);
-      assert.ok(dist <= r + 1, `vertex (${x},${y}) outside clip circle`);
+      assert.ok(Number(x) >= 0 && Number(x) <= 600, `x ${x} outside clip`);
+      assert.ok(Number(y) >= 0 && Number(y) <= 600, `y ${y} outside clip`);
     }
   }
 });
@@ -62,7 +58,7 @@ test("label modes control which labels appear", () => {
     ],
     { levels: ["group", "item"], weight: "value" }
   );
-  const root = layout(tree, { width: 500, height: 500, seed: 1, shape: "rectangle" });
+  const root = layout(tree, { width: 500, height: 500, seed: 1 });
 
   const kinds = (mode) =>
     new Set(placeLabels(root, { mode, min_area: 0.01 }).map((s) => s.kind));
@@ -80,7 +76,7 @@ test("tiny cells are not labeled in auto mode", () => {
     ],
     { levels: ["group", "item"], weight: "value" }
   );
-  const root = layout(tree, { width: 500, height: 500, seed: 1, shape: "rectangle" });
+  const root = layout(tree, { width: 500, height: 500, seed: 1 });
   // the layout clamps near-zero weights to ~1% of max, so use a threshold
   // safely above that floor
   const texts = placeLabels(root, { mode: "leaves", min_area: 0.05 }).map((s) => s.text);
